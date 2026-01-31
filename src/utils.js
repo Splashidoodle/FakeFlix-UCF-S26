@@ -1,8 +1,8 @@
 // Returns a date string (YYYY-MM-DD) representing exactly one month ago from today
 export const getOneMonthAgoReleaseDate = () => {
     let date = new Date();
-    date.setMonth(date.getMonth() - 1);
-    let formattedDate = date.toJSON().slice(0,10);
+    date.setMonth(date.getMonth() - 1); // This removes the extra month
+    let formattedDate = date.toJSON().slice(0,10); 
 
     return formattedDate;
 }
@@ -17,7 +17,7 @@ export const capitalizeFirstLetter = text => (
 
 // Returns a random index from an array
 export const randomize = data => (
-    Math.floor(Math.random() * data.length - 1)
+    Math.floor(Math.random() * data.length - 1) // This may lead to negative index
 );
 
 // Truncates text to length n and appends "..." if it exceeds that length
